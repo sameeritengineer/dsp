@@ -200,6 +200,34 @@
             <div class="card">
                 <h2>Website Images</h2>
                 <div class="form-group">
+                    <label for="consult_image_1">Feature Image 1 (recommended 600x400)</label>
+                    <input id="consult_image_1" type="file" name="consult_image_1" accept="image/*">
+                    @if(optional($client->clientSetting)->consult_image_1)
+                        <div style="margin-top:8px; display:flex; gap:12px; align-items:center;">
+                            <img src="{{ asset('storage/' . optional($client->clientSetting)->consult_image_1) }}" alt="Feature image 1" style="max-width:180px; border-radius:6px; border:1px solid #e5e7eb;">
+                            <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="remove_consult_image_1" value="1"> Remove</label>
+                        </div>
+                    @endif
+                    @error('consult_image_1')
+                        <div style="color: #dc2626; font-size: 14px; margin-top: 5px;">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <div class="form-group">
+                    <label for="consult_image_2">Feature Image 2 (recommended 600x400)</label>
+                    <input id="consult_image_2" type="file" name="consult_image_2" accept="image/*">
+                    @if(optional($client->clientSetting)->consult_image_2)
+                        <div style="margin-top:8px; display:flex; gap:12px; align-items:center;">
+                            <img src="{{ asset('storage/' . optional($client->clientSetting)->consult_image_2) }}" alt="Feature image 2" style="max-width:180px; border-radius:6px; border:1px solid #e5e7eb;">
+                            <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="remove_consult_image_2" value="1"> Remove</label>
+                        </div>
+                    @endif
+                    @error('consult_image_2')
+                        <div style="color: #dc2626; font-size: 14px; margin-top: 5px;">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <div class="form-group">
                     <label for="logo_header">Header Logo (recommended 180x60)</label>
                     <input id="logo_header" type="file" name="logo_header" accept="image/*">
                     @if(optional($client->clientSetting)->logo_header)
